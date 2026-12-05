@@ -1,0 +1,229 @@
+<title>TL;DR Press Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600;1,9..144,700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout : une colonne de lecture (fiche à gauche, texte à droite sur grand écran), dans l'univers du jeu :
+   nuit d'encre, page éclairée, or des mots encrés, cyan du curseur, violet des lettres bonus. */
+:root {
+  --ink: #171925;        /* fond, nuit autour de la lampe */
+  --page: #23263a;       /* panneau de la page du livre */
+  --line: #34384f;
+  --paper: #f2e9d8;      /* texte principal, crème du logo */
+  --muted: #a3a7bd;
+  --gold: #f5c64e;       /* mot encré, or */
+  --cyan: #45b9c8;       /* curseur */
+  --violet: #a978dc;     /* lettre bonus */
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  color-scheme: dark;
+}
+html { background: var(--ink); }
+body { background: var(--ink); color: var(--paper); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--cyan); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+/* En-tête : lampe chaude en haut à gauche, comme dans le jeu */
+.hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem); padding-bottom: 3rem;
+  background: radial-gradient(ellipse 70% 90% at 8% 0%, rgba(245,198,78,.16), transparent 60%), var(--ink); border-bottom: 1px solid var(--line); }
+.hero .wrap { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+.hero img.icon { width: 132px; height: 132px; border-radius: 28px; box-shadow: 0 10px 40px rgba(0,0,0,.45); }
+.eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.hero h1 { font-family: var(--display); font-style: italic; font-weight: 700; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.02; margin-top: .3rem; }
+.hero h1 .semi { color: var(--gold); }
+.tagline { font-family: var(--mono); font-size: clamp(1rem, 2.2vw, 1.2rem); margin-top: .8rem; }
+.tagline .typed { color: var(--paper); }
+.tagline .todo { color: var(--muted); }
+.tagline .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--cyan); vertical-align: -0.15em; margin: 0 1px; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tagline .caret { animation: none; } }
+.links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; border-radius: 10px; font-weight: 700; font-size: .92rem; text-decoration: none; border: 1px solid var(--line); color: var(--paper); background: var(--page); }
+.btn.primary { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+/* Corps : fiche à gauche, texte à droite */
+main { padding-block: 3rem 4rem; }
+.cols { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 3rem; align-items: start; }
+.facts { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.5rem); background: var(--page); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; }
+.facts h2 { font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.facts dl { margin: 1rem 0 0; display: grid; gap: .95rem; }
+.facts dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: .1rem 0 0; font-size: .95rem; }
+.facts dd small { color: var(--muted); font-size: .82rem; display: block; }
+.copy { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.copy code { font-family: var(--mono); font-size: .85rem; color: var(--gold); user-select: all; word-break: break-all; }
+.copy button { font: 600 .72rem var(--mono); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: .15rem .45rem; cursor: pointer; }
+
+.content { display: grid; gap: 3.5rem; min-width: 0; }
+section h2 { font-family: var(--display); font-style: italic; font-weight: 600; font-size: 1.9rem; }
+section h2 + * { margin-top: 1rem; }
+.prose { display: grid; gap: 1rem; max-width: 65ch; color: #ddd6c8; }
+.prose .lead { font-size: 1.15rem; color: var(--paper); }
+.prose h3 { font-family: var(--mono); font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-top: .6rem; font-weight: 600; }
+ul.features { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; max-width: 65ch; }
+ul.features li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .5rem; }
+ul.features li::before { content: "▍"; color: var(--cyan); font-family: var(--mono); }
+
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.shots.screens figure:first-child { grid-column: 1 / -1; }
+figure { margin: 0; display: grid; gap: .45rem; align-content: start; }
+figure a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--page); }
+figure img { display: block; width: 100%; height: auto; }
+video.trailer { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+code.file { font-family: var(--mono); font-size: .8rem; color: var(--paper); }
+.keyart { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.keyart figure.wide { grid-column: 1 / -1; }
+figcaption { font-size: .86rem; color: var(--muted); }
+figcaption b { color: var(--paper); font-weight: 600; }
+.hint { font-size: .86rem; color: var(--muted); }
+
+.slot { border: 1px dashed var(--line); border-radius: 12px; padding: 2rem 1.4rem; text-align: center; color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 12px, rgba(255,255,255,.015) 12px 24px); }
+.slot strong { display: block; color: var(--paper); font-family: var(--mono); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .3rem; }
+
+.logos { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; }
+.logos .on-dark a { padding: 1.2rem; display: grid; place-items: center; }
+.logos .on-dark img { width: 140px; }
+.logos .on-dark img.wordmark { width: 100%; max-width: 520px; }
+
+.about { display: grid; gap: 1rem; max-width: 65ch; color: #ddd6c8; }
+footer { border-top: 1px solid var(--line); padding-block: 1.6rem 2.4rem; color: var(--muted); font-size: .84rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; }
+
+@media (max-width: 860px) {
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .facts { position: static; }
+  .logos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .keyart { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .hero img.icon { width: 88px; height: 88px; border-radius: 20px; }
+  .shots { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="icon" src="logo/TLDR_icon_512.png" alt="TL;DR app icon">
+    <div>
+      <div class="eyebrow">Press kit · Incremental typing game</div>
+      <h1>TL<span class="semi">;</span>DR</h1>
+      <p class="tagline"><span class="typed">Too long; didn't read.</span><span class="caret" aria-hidden="true"></span><span class="todo"> Type it anyway.</span></p>
+      <div class="links">
+        <a class="btn primary" href="https://store.steampowered.com/app/4758540/TLDR/" target="_blank" rel="noopener">Wishlist on Steam</a>
+        <a class="btn" href="https://discord.gg/SgmmSsT6Hh" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="cols">
+    <aside class="facts" aria-labelledby="facts-h">
+      <h2 id="facts-h">Factsheet</h2>
+      <dl>
+        <div><dt>Developer</dt><dd>Alan Desdoits<small>Solo developer</small></dd></div>
+        <div><dt>Release date</dt><dd>2027<small>Coming to Steam</small></dd></div>
+        <div><dt>Platforms</dt><dd>Windows (Steam)<small>Free demo in the browser and on Windows (itch.io)</small></dd></div>
+        <div><dt>Price</dt><dd>TBA<small>Free demo available</small></dd></div>
+        <div><dt>Genre</dt><dd>Incremental, typing<small>Single-player, keyboard</small></dd></div>
+        <div><dt>Books</dt><dd>150+ public-domain classics<small>In seven languages</small></dd></div>
+        <div><dt>Interface</dt><dd>10 languages<small>EN, FR, DE, ES, IT, PT-BR, RU, ZH, JA, KO</small></dd></div>
+        <div><dt>Steam</dt><dd><a href="https://store.steampowered.com/app/4758540/TLDR/" target="_blank" rel="noopener">TL;DR on Steam</a></dd></div>
+        <div><dt>Press contact</dt><dd><span class="copy"><code id="contact">press contact: to be added</code></span></dd></div>
+      </dl>
+    </aside>
+
+    <div class="content">
+      <section aria-labelledby="desc-h">
+        <h2 id="desc-h">Description</h2>
+        <div class="prose">
+          <p class="lead">An incremental typing game where you type real novels, until the book starts typing itself.</p>
+          <p>TL;DR is an incremental typing game built on 150+ public-domain classics. Every word you type earns gold, every upgrade builds on the last, and little by little the book starts typing itself. Made by a solo developer, coming to Steam in 2027.</p>
+          <p>TL;DR is a typing game where every page comes from a real book. Pick a classic, type it word after word, and turn every page into gold, upgrades and ever-bigger numbers.</p>
+          <h3>Real books, word for word</h3>
+          <p>Every line you type comes straight from a great novel. Sentence after sentence, the story moves forward with you, from the first page to the last.</p>
+          <h3>Every keystroke adds up</h3>
+          <p>Each word pays out in gold. Spend it, earn more, spend again. The faster and cleaner you type, the faster the numbers climb.</p>
+          <h3>Then the book starts helping</h3>
+          <p>Every key you press fills your ink, and inked words write themselves. Gold charges an overdrive: hold it, let go, and watch whole lines sweep by. Hire monkeys, and they guess their own pages letter by letter, even while you rest your hands.</p>
+          <h3>Watch it snowball</h3>
+          <p>It starts with just you and your keyboard. Each upgrade builds on the last, until whole pages go by faster than you could ever type them alone.</p>
+          <h3>A library to get through</h3>
+          <p>150+ classics, from The Iliad to Dracula. Finish one, add it to your shelf, and choose the next.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="feat-h">
+        <h2 id="feat-h">Features</h2>
+        <ul class="features">
+          <li>150+ classic novels to type from first page to last</li>
+          <li>An incremental progression that keeps snowballing</li>
+          <li>Upgrades that keep changing the way you play</li>
+          <li>Stats to follow your speed, accuracy and finished books</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="trailer-h">
+        <h2 id="trailer-h">Trailer</h2>
+        <figure><video class="trailer" controls preload="metadata" poster="trailer/TLDR_trailer_poster.jpg"><source src="trailer/TLDR_trailer_720p_web.mp4" type="video/mp4">Your browser cannot play this video.</video><figcaption><b>“Page 701”</b> · 51 s. In the download: 1920 × 1080, 60 fps, H.264 (<code class="file">trailer/TLDR_trailer_1080p.mp4</code>).</figcaption></figure>
+      </section>
+
+      <section aria-labelledby="shots-h">
+        <h2 id="shots-h">Screenshots</h2>
+        <div class="shots screens">
+          <figure><a href="screenshots/01_play_moby_dick.png" target="_blank" rel="noopener"><img src="screenshots/01_play_moby_dick.png" alt="Typing the first page of Moby-Dick, with the keyboard and the monkey desk" loading="lazy"></a><figcaption>Whole words fill and sweep on their own</figcaption></figure>
+          <figure><a href="screenshots/02_overdrive_burst.png" target="_blank" rel="noopener"><img src="screenshots/02_overdrive_burst.png" alt="Overdrive burst sweeping across the page" loading="lazy"></a><figcaption>Hold, release, burst: hundreds of characters at once</figcaption></figure>
+          <figure><a href="screenshots/03_store_upgrades.png" target="_blank" rel="noopener"><img src="screenshots/03_store_upgrades.png" alt="Store with upgrade cards" loading="lazy"></a><figcaption>Cards, boosts and a heatmap of bonus letters</figcaption></figure>
+          <figure><a href="screenshots/04_stats.png" target="_blank" rel="noopener"><img src="screenshots/04_stats.png" alt="Stats screen with the time per page curve" loading="lazy"></a><figcaption>Your stats: speed, accuracy, books read</figcaption></figure>
+          <figure><a href="screenshots/05_choose_a_book.png" target="_blank" rel="noopener"><img src="screenshots/05_choose_a_book.png" alt="Library window to choose the next book" loading="lazy"></a><figcaption>150+ classics, from The Iliad to Dracula</figcaption></figure>
+        </div>
+        <p class="hint" style="margin-top:.8rem">1920 × 1080 PNG. Open an image for full size.</p>
+      </section>
+
+      <section aria-labelledby="gifs-h">
+        <h2 id="gifs-h">GIFs</h2>
+        <div class="shots">
+          <figure><a href="gifs/TLDR_every_word_pays.gif" target="_blank" rel="noopener"><img src="gifs/TLDR_every_word_pays.gif" alt="The game screen, then gold numbers above typed words" loading="lazy"></a><figcaption>Every word pays. Literally</figcaption></figure>
+          <figure><a href="gifs/TLDR_golden_word.gif" target="_blank" rel="noopener"><img src="gifs/TLDR_golden_word.gif" alt="A golden word drops while typing" loading="lazy"></a><figcaption>Every 50th word is golden</figcaption></figure>
+          <figure><a href="gifs/TLDR_overdrive.gif" target="_blank" rel="noopener"><img src="gifs/TLDR_overdrive.gif" alt="Overdrive held, released, the burst crosses the page" loading="lazy"></a><figcaption>Hold. Release. Skip a paragraph</figcaption></figure>
+          <figure><a href="gifs/TLDR_finished_book.gif" target="_blank" rel="noopener"><img src="gifs/TLDR_finished_book.gif" alt="The last page of Moby-Dick writes itself, Finished Moby-Dick" loading="lazy"></a><figcaption>Finished Moby-Dick. Only 150 to go</figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="logo-h">
+        <h2 id="logo-h">Key art and logo</h2>
+        <div class="keyart">
+          <figure class="wide"><a href="key_art/TLDR_key_art_1232x706.png" target="_blank" rel="noopener"><img src="key_art/TLDR_key_art_1232x706.png" alt="TL;DR key art: the logo over a page of Moby-Dick with inked words" loading="lazy"></a><figcaption>Key art, 1232 × 706</figcaption></figure>
+          <figure><a href="key_art/TLDR_header_920x430.png" target="_blank" rel="noopener"><img src="key_art/TLDR_header_920x430.png" alt="TL;DR header capsule" loading="lazy"></a><figcaption>Header, 920 × 430</figcaption></figure>
+          <figure><a href="key_art/TLDR_vertical_748x896.png" target="_blank" rel="noopener"><img src="key_art/TLDR_vertical_748x896.png" alt="TL;DR vertical capsule" loading="lazy"></a><figcaption>Vertical, 748 × 896</figcaption></figure>
+          <figure><a href="key_art/TLDR_poster_600x900.png" target="_blank" rel="noopener"><img src="key_art/TLDR_poster_600x900.png" alt="TL;DR poster" loading="lazy"></a><figcaption>Poster, 600 × 900</figcaption></figure>
+          <figure class="wide"><a href="key_art/TLDR_banner_3840x1240.png" target="_blank" rel="noopener"><img src="key_art/TLDR_banner_3840x1240.png" alt="TL;DR wide banner without logo" loading="lazy"></a><figcaption>Banner without logo, 3840 × 1240 (background 1438 × 810 in the download)</figcaption></figure>
+        </div>
+        <div class="logos" style="margin-top:1rem">
+          <figure class="on-dark"><a href="logo/TLDR_logo_white_1280.png" target="_blank" rel="noopener"><img class="wordmark" src="logo/TLDR_logo_white_1280.png" alt="TL;DR logo, white text with a gold semicolon and a cyan cursor" loading="lazy"></a><figcaption>Logo for dark backgrounds, transparent PNG, 1280 px</figcaption></figure>
+          <figure class="on-dark"><a href="logo/TLDR_icon_512.png" target="_blank" rel="noopener"><img src="logo/TLDR_icon_512.png" alt="TL;DR app icon" loading="lazy"></a><figcaption>Icon, PNG, 512 px</figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="about-h">
+        <h2 id="about-h">About the developer</h2>
+        <div class="about">
+          <p>TL;DR is made by Alan Desdoits, a solo developer. The game has been shaped by players of its free demo: every comment gets read.</p>
+          <p>Book texts come from public-domain editions. Keys for press and content creators are available on request.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>TL;DR press kit · Updated November 2026</span>
+    <span>All screenshots and GIFs are captured in game. Free to use in coverage of TL;DR.</span>
+  </div>
+</footer>
